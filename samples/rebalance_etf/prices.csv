@@ -1,0 +1,5 @@
+symbol,price,close_price,avg_daily_value_krw,trade_date_volume,adv_period_start,source_url
+379800,19120,19170,78985192867,4090009,2025-05-29,https://m.stock.naver.com/api/stock/379800/price?pageSize=60&page=6 | https://m.stock.naver.com/api/stock/379800/price?pageSize=60&page=7
+411060,20310,20100,20332194345,802151,2025-05-29,https://m.stock.naver.com/api/stock/411060/price?pageSize=60&page=6 | https://m.stock.naver.com/api/stock/411060/price?pageSize=60&page=7
+423160,110630,110635,35538810790,43891,2025-05-29,https://m.stock.naver.com/api/stock/423160/price?pageSize=60&page=6 | https://m.stock.naver.com/api/stock/423160/price?pageSize=60&page=7
+471230,114365,114145,4391404880,10519,2025-05-29,https://m.stock.naver.com/api/stock/471230/price?pageSize=60&page=6 | https://m.stock.naver.com/api/stock/471230/price?pageSize=60&page=7

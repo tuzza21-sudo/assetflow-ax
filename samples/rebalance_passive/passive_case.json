@@ -1,0 +1,23 @@
+{
+  "demo_case_id": "krx-k200-2025-06",
+  "fund_name": "AssetFlow KOSPI 200 패시브 모의 펀드",
+  "account_id": "PASSIVE-K200-01",
+  "benchmark": "KOSPI 200",
+  "announcement_date": "2025-05-27",
+  "price_date": "2025-06-11",
+  "trade_date": "2025-06-12",
+  "effective_date": "2025-06-13",
+  "settlement_date": "2025-06-16",
+  "opening_cash_krw": 1000000000,
+  "minimum_cash_krw": 500000000,
+  "retained_basket_count": 189,
+  "expected_nav_krw": 100000000000,
+  "commission_bps": 2,
+  "sell_charge_bps": 15,
+  "limit_buffer_bps": 500,
+  "liquidity_warning_bps": 500,
+  "announcement_url": "https://www.kif.re.kr/KIF/Publication/OthersDetail.aspx?ControlNo=349279&NodeID=402",
+  "quote_source": "네이버페이 증권 일별 원종가·거래량",
+  "retained_basket_value_krw": 62090357520,
+  "retained_basket_close_krw": 62239374378
+}

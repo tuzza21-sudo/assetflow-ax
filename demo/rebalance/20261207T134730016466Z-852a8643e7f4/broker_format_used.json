@@ -1,0 +1,20 @@
+{
+  "columns": {},
+  "sheet": "",
+  "header_row": 1,
+  "buy_value": "",
+  "sell_value": "",
+  "applied_columns": {
+    "broker_order_id": "broker_order_id",
+    "fill_id": "fill_id",
+    "account_id": "account_id",
+    "symbol": "symbol",
+    "side": "side",
+    "quantity": "quantity",
+    "price": "price",
+    "fill_time": "fill_time",
+    "order_batch_id": "order_batch_id",
+    "order_id": "order_id",
+    "reported_notional_krw": "reported_notional_krw"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "workflow": "compliance",
+  "run_id": "20261207T123907935311Z-53e92759bfe9",
+  "created_at_utc": "2026-12-07T12:39:08+00:00",
+  "status": "BLOCKED",
+  "metrics": {
+    "source_row_count": 4,
+    "report_row_count": 4,
+    "finding_count": 6
+  },
+  "issue_counts": {
+    "BLOCKER": 5,
+    "WARNING": 1
+  },
+  "context": {
+    "report_name": "운용·일임 잔고 감독보고 데이터 검증 시연",
+    "form_version": "DEMO-2026-11",
+    "as_of": "2026-11-30",
+    "due_date": "2026-12-31"
+  },
+  "issues": [
+    {
+      "severity": "BLOCKER",
+      "code": "REQUIRED",
+      "record": "FUND02 (원천 3행)",
+      "detail": "cash_krw: 필수 값 누락",
+      "next_step": "원천 항목을 확인한 후 다시 실행합니다."
+    },
+    {
+      "severity": "BLOCKER",
+      "code": "INVALID_VALUE",
+      "record": "FUND02 (원천 3행)",
+      "detail": "gross_exposure_ratio: 허용 범위 0 ~ 2",
+      "next_step": "원천 항목을 확인한 후 다시 실행합니다."
+    },
+    {
+      "severity": "BLOCKER",
+      "code": "REPORT_DATE_MISMATCH",
+      "record": "MAND01 (원천 4행)",
+      "detail": "원천 기준일 2026-11-27 / 보고 기준일 2026-11-30",
+      "next_step": "같은 기준일로 잔고와 평가자료를 다시 추출합니다."
+    },
+    {
+      "severity": "BLOCKER",
+      "code": "NAV_TIE_OUT",
+      "record": "MAND01 (원천 4행)",
+      "detail": "NAV와 현금·증권 합계 차이 10,000원",
+      "next_step": "동일 기준일의 현금·증권 평가액과 NAV를 확인합니다."
+    },
+    {
+      "severity": "BLOCKER",
+      "code": "UNMAPPED_ACCOUNT",
+      "record": "EXT03 (원천 5행)",
+      "detail": "보고 계좌 코드 매핑 없음",
+      "next_step": "기준정보의 보고 코드를 확인합니다."
+    },
+    {
+      "severity": "WARNING",
+      "code": "REPORT_VARIANCE",
+      "record": "REG001",
+      "detail": "전기 승인본 대비 NAV +21.95%",
+      "next_step": "설정·환매, 평가 손익과 이번 보고 범위를 확인합니다."
+    }
+  ],
+  "narrative_source": "template",
+  "input_sha256": {
+    "filing_config.json": "99cd06ff60de1a2dfb72fb735276bc3ea9221cc6635fe4f61cadb103960125ed",
+    "source_balances.csv": "6f408f9981d127b206f2ee2e91023226a61b171c41cec9c3c315a4bfc1bb8a8e",
+    "account_master.csv": "0406568c3e3c856a9f4abd0eecf4d7811a9530b29f0a52f7c5ed3fc3dfc7df00",
+    "report_template.xlsx": "0895817289859f515baaed15ff429b7e1c6c310fa7e96ba5b10b7637a063e83f",
+    "prior_report.csv": "6467d7d425c22832ac9d2d5c060f87e0184fe5c77a7ec8e518085428f0fa5223"
+  },
+  "artifact_sha256": {
+    "regulatory_report_draft.xlsx": "b6c1a292053a5c6112954a498e57daa006809fec74ab028755bca499857d2329",
+    "validation_commentary_draft.txt": "3a5eb20c17faa6df421b7dd1b543c5d6f429c943e49584ec3462d0007166f364",
+    "validation_report.xlsx": "53259f9bf306f275f4ddec541f95231ce33c99a82b4d1aad0d74d3056088d611"
+  }
+}

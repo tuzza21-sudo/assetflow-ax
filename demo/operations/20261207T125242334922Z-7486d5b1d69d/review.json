@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "workflow": "operations",
+  "run_id": "20261207T125242334922Z-7486d5b1d69d",
+  "created_at_utc": "2026-12-07T12:52:42+00:00",
+  "status": "BLOCKED",
+  "metrics": {
+    "as_of": "2026-12-03",
+    "account_count": 2,
+    "daily_nav_krw": 1614000,
+    "period_trade_count": 3,
+    "period_net_external_flow_krw": 50000
+  },
+  "issue_counts": {
+    "BLOCKER": 5,
+    "WARNING": 1
+  },
+  "context": {},
+  "issues": [
+    {
+      "severity": "BLOCKER",
+      "code": "CASH_SOURCE",
+      "record": "2026-12-03/FUND01/BUY/TR003",
+      "detail": "원천 금액 -20000 / 원장 금액 -19000",
+      "next_step": "거래·자금흐름의 참조번호와 원장 전표를 확인합니다."
+    },
+    {
+      "severity": "BLOCKER",
+      "code": "CASH_CLOSE",
+      "record": "2026-12-03/FUND01",
+      "detail": "보고 마감 현금과 원장 계산값의 차이 1,000원",
+      "next_step": "기초 잔액과 당일 거래·수수료·입출금을 재확인합니다."
+    },
+    {
+      "severity": "BLOCKER",
+      "code": "CUSTODY_CASH",
+      "record": "2026-12-03/MAND01",
+      "detail": "수탁 잔고와 회계 현금 차이 -1,000원",
+      "next_step": "기준 시각, 미결제, 입출금 및 마감 원장을 확인합니다."
+    },
+    {
+      "severity": "WARNING",
+      "code": "CASH_FORECAST_SHORTFALL",
+      "record": "2026-12-04/MAND01",
+      "detail": "최소 보유현금 대비 11,000원 부족 예상",
+      "next_step": "예정 입출금과 결제일을 검토하고 자금 조달 또는 지급 계획을 확인합니다."
+    },
+    {
+      "severity": "BLOCKER",
+      "code": "ERP_FEE_AMOUNT",
+      "record": "FUND02/2026-11-30/MANAGEMENT/FEE-NOV-02",
+      "detail": "ERP 미수와 펀드회계 미지급 차이 -50,000원",
+      "next_step": "보수 산정 기간, 세금 포함 여부와 정산 전표를 확인합니다."
+    },
+    {
+      "severity": "BLOCKER",
+      "code": "ERP_FEE_MISSING",
+      "record": "FUND02/2026-11-30/PERFORMANCE/FEE-NOV-03",
+      "detail": "ERP 미수 내역 없음",
+      "next_step": "정산기간과 정산번호, 양쪽 마감 자료를 확인합니다."
+    }
+  ],
+  "narrative_source": "template",
+  "input_sha256": {
+    "nav.csv": "a42777cc8108ff6f35fa3bf9e03cc11eca4c486e7d2639df81031669473e1fa8",
+    "cash_flows.csv": "d788f65a353124d53712c1a9c0e6ee5c47f34031e3bfa42b17ae4dffeeb0c969",
+    "trades.csv": "0be1928575f518aeaeb1437d3d753b3051c0bccfc3edbb776d4f3c274d5615d7",
+    "ledger.csv": "f08b81a60dbde30cc15ce447fd26e170dc34c05ad7e97af82f96221d03e49698",
+    "holdings.csv": "48a59eb492238282dbc43bcfd51562e4bc83a02cd5d3c38dac35210e1c883535",
+    "accounting_balances.csv": "512e5c812518c3fee7df8a37d56975e99d1c448bfd8dcab4d148c5c26de04982",
+    "cash_positions.csv": "0559ec195e4ad9fda53a46ed155df9f0aa736e00a054373f31e438a3e6cc6426",
+    "cash_schedule.csv": "db3499d4348ed63e036676145f3dcc6155b6fdd9d08f39226b115f50371943fe",
+    "fee_funds.csv": "b5ee3ece172b851e56ee9a81c0882ba93359dcea59ea66d5740809b61972a1ce",
+    "fund_fee_ledger.csv": "1ec220bd8cfe184aa25b58d1b19aac4369e1231836a15404ddbdc55e32f6b58d",
+    "erp_fee_ledger.csv": "a24731cd84f07e393bc5fe780fa3e7f0eb30131145eec010cadb09c37a5f7788"
+  },
+  "artifact_sha256": {
+    "daily_cash_report.xlsx": "7d8ea602ebe5ace195b4cdcf044164660eb97af7963fe085d62168c259ee8280",
+    "erp_fee_reconciliation.xlsx": "09380ae708003862b680ce5d16e7df1825118c62a86de5fd74c20f8aa7a3fceb",
+    "operations_report.xlsx": "df2423e14463ca8122e067c950c25b8dc4f943ee2568571e47143b0c0e873c17",
+    "portfolio_commentary_draft.txt": "99a4d01bf3672f4fdb919ff03a81fe128b52368d49b3ddea25ba94774fe62fdf"
+  }
+}

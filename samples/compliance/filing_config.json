@@ -1,0 +1,8 @@
+{
+  "report_name": "운용·일임 잔고 감독보고 데이터 검증 시연",
+  "form_version": "DEMO-2026-11",
+  "as_of": "2026-11-30",
+  "due_date": "2026-12-31",
+  "prior_as_of": "2026-10-31",
+  "nav_change_threshold": "0.20"
+}

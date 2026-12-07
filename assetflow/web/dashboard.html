@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>AssetFlow AX · 운용 업무 대시보드</title>
+  <link rel="stylesheet" href="/dashboard.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        AssetFlow <span class="brand-ax">AX</span>
+      </a>
+      <nav class="top-links" aria-label="주 메뉴">
+        <a href="/" aria-current="page">업무 대시보드</a>
+        <a href="/funds">펀드 관리</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <div class="page-heading">
+      <div>
+        <h1>운용 업무 대시보드</h1>
+        <p>샘플을 실행하고 주문·보고·검증 결과를 확인합니다.</p>
+      </div>
+      $run_all
+    </div>
+    <nav class="workflow-grid" aria-label="업무 선택">
+      $workflows
+    </nav>
+    <section class="workspace" id="workspace" aria-labelledby="workflow-heading">
+      <div class="workspace-heading">
+        <div class="workflow-title">
+          <h2 id="workflow-heading">$title</h2>
+          $status
+        </div>
+        <div class="actions">
+          $history
+          $run_one
+        </div>
+      </div>
+      $workspace
+    </section>
+  </main>
+</body>
+</html>

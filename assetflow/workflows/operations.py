@@ -5,7 +5,59 @@ from math import prod
 import pandas as pd
 
 from assetflow.core import InputError, Inputs, Issue, Result, convert, integer, issues_frame, source_date, subset
-from assetflow.workflows.cash import reconcile_cash
+from assetflow.workflows import erp
+from assetflow.workflows.cash import cash_outlook, reconcile_cash
+
+
+ACCOUNTING_COMPONENTS = (
+    "receivables_krw", "other_assets_krw", "payables_krw", "accrued_expenses_krw",
+)
+
+
+def reconcile_accounting_nav(inputs, daily, holdings_value, report_date, issues):
+    if not inputs.has_table("accounting_balances"):
+        for row in daily.itertuples(index=False):
+            difference = row.nav_krw - row.cash_krw - holdings_value[row.account_id]
+            if difference:
+                issues.append(Issue("BLOCKER", "NAV_COMPONENTS", row.account_id,
+                                    f"NAV와 증권 평가액·현금의 합계 차이 {difference:,}원",
+                                    "평가 시점과 보유 종목 누락 여부를 확인합니다."))
+        return {}
+    source = convert(inputs.table(
+        "accounting_balances", "date account_id official_nav_krw " + " ".join(ACCOUNTING_COMPONENTS),
+        keys="date account_id"), "accounting_balances", date=source_date, official_nav_krw=integer,
+        **dict.fromkeys(ACCOUNTING_COMPONENTS, integer))
+    source = source[source.date.eq(report_date)]
+    subset(source.account_id, set(daily.account_id), "accounting_balances 계좌")
+    accounting = {row.account_id: row for row in source.itertuples(index=False)}
+    records = []
+    for row in daily.itertuples(index=False):
+        account = row.account_id
+        record = f"{report_date}/{account}"
+        balances = accounting.get(account)
+        if balances is None:
+            issues.append(Issue("BLOCKER", "ACCOUNTING_MISSING", record, "회계 마감 명세 미수신",
+                                "해당 기준일의 회계 마감 명세를 가져옵니다."))
+            records.append((report_date, account, row.cash_krw, holdings_value[account], None, None,
+                            None, None, None, None, row.nav_krw, None, None, "BLOCKER"))
+            continue
+        assets = row.cash_krw + holdings_value[account] + balances.receivables_krw + balances.other_assets_krw
+        liabilities = balances.payables_krw + balances.accrued_expenses_krw
+        calculated = assets - liabilities
+        calculation_gap = calculated - balances.official_nav_krw
+        reporting_gap = row.nav_krw - balances.official_nav_krw
+        status = "BLOCKER" if calculation_gap or reporting_gap else "MATCHED"
+        if status == "BLOCKER":
+            issues.append(Issue("BLOCKER", "ACCOUNTING_NAV", record,
+                                f"회계 NAV 대비 재계산 {calculation_gap:+,}원, 운용보고 {reporting_gap:+,}원",
+                                "미수·미지급·보수 발생액과 회계 마감본의 버전을 확인합니다."))
+        records.append((report_date, account, row.cash_krw, holdings_value[account],
+                        *(getattr(balances, name) for name in ACCOUNTING_COMPONENTS), calculated,
+                        balances.official_nav_krw, row.nav_krw, calculation_gap, reporting_gap, status))
+    return {"Accounting_NAV": pd.DataFrame(records, dtype=object, columns=[
+        "date", "account_id", "cash_krw", "securities_krw", *ACCOUNTING_COMPONENTS,
+        "calculated_nav_krw", "official_nav_krw", "nav_krw", "calculation_gap_krw", "reporting_gap_krw", "status",
+    ])}
 
 
 def run(inputs: Inputs, as_of=None) -> Result:
@@ -89,15 +141,18 @@ def run(inputs: Inputs, as_of=None) -> Result:
     values = defaultdict(int)
     for row in holdings.itertuples(index=False):
         values[row.account_id] += row.market_value_krw
-    for row in daily.itertuples(index=False):
-        difference = row.nav_krw - row.cash_krw - values[row.account_id]
-        if difference:
-            issues.append(Issue("BLOCKER", "NAV_COMPONENTS", row.account_id,
-                                f"NAV와 증권 평가액·현금의 합계 차이 {difference:,}원",
-                                "평가 시점과 보유 종목 누락 여부를 확인합니다."))
+    accounting_sheets = reconcile_accounting_nav(inputs, daily, values, report_date, issues)
     cash_sheets, cash_issues = reconcile_cash(period, flows, trades, ledger, report_date)
+    outlook_sheets, outlook_issues = cash_outlook(inputs, daily, cash_sheets["Daily_Cash"], accounts, report_date)
+    cash_sheets.update(outlook_sheets)
+    cash_issues.extend(outlook_issues)
     issues.extend(cash_issues)
     cash_sheets["Issues"] = issues_frame(cash_issues)
+    fee_workbooks = {}
+    if any(inputs.has_table(name) for name in erp.INPUTS):
+        fee_sheets, fee_issues = erp.reconcile_fees(inputs)
+        fee_workbooks[erp.WORKBOOK] = fee_sheets
+        issues.extend(fee_issues)
     metrics = {"as_of": report_date.isoformat(), "account_count": len(accounts),
                "daily_nav_krw": sum(daily.nav_krw), "period_trade_count": len(trades),
                "period_net_external_flow_krw": sum(flows.amount_krw)}
@@ -109,8 +164,9 @@ def run(inputs: Inputs, as_of=None) -> Result:
     return Result(
         "일일·월간 운용보고 및 자금일보", metrics, issues,
         {"operations_report.xlsx": {"Daily": daily, "Monthly": monthly, "Daily_History": period,
-                                    "Exposure": holdings, "Trades": trades, "Issues": issues_frame(issues)},
-         "daily_cash_report.xlsx": cash_sheets},
+                                    "Exposure": holdings, "Trades": trades, **accounting_sheets,
+                                    "Issues": issues_frame(issues)},
+         "daily_cash_report.xlsx": cash_sheets, **fee_workbooks},
         "portfolio_commentary_draft.txt",
         f"{report_date} 운용보고 초안\n"
         f"{len(accounts)}개 계좌의 합산 NAV는 {metrics['daily_nav_krw']:,}원입니다.\n{daily_summary}\n"

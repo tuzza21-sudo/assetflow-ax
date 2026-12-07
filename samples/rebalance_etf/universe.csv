@@ -1,0 +1,5 @@
+symbol,asset_class,exchange,instrument_type,product_url
+379800,미국 주식,KRX,ETF,https://m.samsungfund.com/etf/product/view.do?id=2ETFE4
+411060,금 현물,KRX,ETF,https://kind.krx.co.kr/disclosure/etfisudetail.do?isuCd=KR7411060007&menuIndex=0&method=searchEftIsuDetail
+423160,원화 단기금리,KRX,ETF,https://www.samsungfund.com/etf/product/view.do?id=2ETFG6
+471230,국내 장기 국채,KRX,ETF,https://www.samsungfund.com/etf/product/view.do?id=2ETFL6

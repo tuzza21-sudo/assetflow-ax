@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "workflow": "rebalance",
+  "run_id": "20261207T062338406277Z-da41dfd54f53",
+  "created_at_utc": "2026-12-07T06:23:38+00:00",
+  "status": "PENDING_REVIEW",
+  "metrics": {
+    "nav_krw": 100000000000,
+    "order_count": 19,
+    "buy_notional_krw": 379971850,
+    "sell_notional_krw": 359958180,
+    "estimated_cost_krw": 687933,
+    "projected_cash_krw": 979298397
+  },
+  "issue_counts": {
+    "BLOCKER": 0,
+    "WARNING": 0
+  },
+  "context": {
+    "fund_name": "AssetFlow KOSPI 200 패시브 모의 펀드",
+    "benchmark": "KOSPI 200",
+    "announcement_date": "2025-05-27",
+    "price_date": "2025-06-11",
+    "trade_date": "2025-06-12",
+    "effective_date": "2025-06-13",
+    "settlement_date": "2025-06-16",
+    "quote_source": "네이버페이 증권 일별 원종가·거래량",
+    "announcement_url": "https://www.kif.re.kr/KIF/Publication/OthersDetail.aspx?ControlNo=349279&NodeID=402",
+    "scenario": "공개 정기변경·과거 시세 기반 모의 펀드. 보유·원가·목표비중·체결은 시연 가정.",
+    "stage": "order_plan",
+    "demo_case_id": "krx-k200-2025-06",
+    "order_batch_id": "20261207T062338406277Z-da41dfd54f53"
+  },
+  "issues": [],
+  "narrative_source": "template",
+  "input_sha256": {
+    "passive_case.json": "5664237abe96bb6272906fcc40843f2091874ac75c73ad5ec0b4db550bb9ecf0",
+    "prices.csv": "89f2ce97915cf7768f46b8c02ffb087eec12d00fc3992fdf97cbf6931ac1e917",
+    "targets.csv": "d4ac05a460cbe795657798417fd2c628ccc505e5dc14364f1efbceeb70fe2b3a",
+    "holdings.csv": "cfed8d8a345b44137301912e7710bcf76fbf2df5dba1c1923f45dbe6ce94c331",
+    "cost_lots.csv": "376d30ef4cdb7c8036239e838b38eead1fb26311ba9b7dcd80b27df46e23492d"
+  },
+  "artifact_sha256": {
+    "broker_email_draft.txt": "28d1006fccd0ad017457e0bda24311d1818950fb06cb2f1da4b61a94abae5564",
+    "broker_orders_draft.xlsx": "d17b183a88bc1c4a1d0cf4c5cc462d751d2cee851a14d5b4ab70e69ef6ea473e"
+  }
+}

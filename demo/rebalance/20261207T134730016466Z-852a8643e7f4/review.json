@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "workflow": "rebalance",
+  "run_id": "20261207T134730016466Z-852a8643e7f4",
+  "created_at_utc": "2026-12-07T13:47:30+00:00",
+  "status": "PENDING_REVIEW",
+  "metrics": {
+    "nav_krw": 100000000000,
+    "order_count": 4,
+    "fill_count": 4,
+    "unfilled_order_count": 1,
+    "expected_settlement_cash_krw": 2511930049,
+    "matched_notional_krw": 2683172930
+  },
+  "issue_counts": {
+    "BLOCKER": 0,
+    "WARNING": 1
+  },
+  "context": {
+    "fund_name": "AssetFlow 멀티에셋 ETF 모의 1호",
+    "benchmark": "멀티에셋 ETF 모의 정책 비중",
+    "announcement_date": "2025-06-26",
+    "price_date": "2025-06-27",
+    "trade_date": "2025-06-30",
+    "effective_date": "2025-07-01",
+    "settlement_date": "2025-07-02",
+    "quote_source": "네이버페이 증권 일별 원종가·거래량",
+    "announcement_url": "https://regulation.krx.co.kr/contents/RGL/03/03060101/RGL03060101.jsp",
+    "scenario": "월말에 주식·국채·금·단기금리 ETF의 실제 보유 비중을 모의 정책 비중으로 되돌리는 사례입니다. 목표 비중과 매입 장부는 시연 가정입니다.",
+    "stage": "broker_reconciliation",
+    "account_id": "FUND-ETF-01",
+    "demo_case_id": "krx-etf-multi-2025-06",
+    "portfolio_type": "multi_asset_etf",
+    "announcement_label": "정책 점검",
+    "source_label": "거래소 ETF 매매 기준",
+    "correlation_period": "2025-03-28 ~ 2025-06-27",
+    "correlation_observations": "60",
+    "order_batch_id": "20261207T134729837301Z-e4c748d88624",
+    "receipt_filename": "broker_reply_demo.csv"
+  },
+  "issues": [
+    {
+      "severity": "WARNING",
+      "code": "FILL_PENDING",
+      "record": "RB0003",
+      "detail": "4389주 체결 / 9039주 주문",
+      "next_step": "미체결 잔량 상태를 확인합니다."
+    }
+  ],
+  "narrative_source": "broker-file",
+  "input_sha256": {
+    "review.json": "3032547a24b2033a4baec7315d7594197a65c485ba78d4365c296a7d097dbd5c",
+    "broker_orders_draft.xlsx": "c6cc48c7d06818ad2ee90cb920d34301cb5817a6783330d27712c498059296db",
+    "broker_fills_received.csv": "852096db73cc3e30244bc61b2ab8f64961deb0ac305d7dbddb53bf88712c1cca"
+  },
+  "artifact_sha256": {
+    "broker_fills_received.csv": "852096db73cc3e30244bc61b2ab8f64961deb0ac305d7dbddb53bf88712c1cca",
+    "broker_format_used.json": "fef4c2f760cef93807238bfc89662f75247afc5a14a38bb932c72baf817ca007",
+    "broker_orders_draft.xlsx": "c6cc48c7d06818ad2ee90cb920d34301cb5817a6783330d27712c498059296db",
+    "broker_reconciliation_summary.txt": "5430e5dfe98d8ec98fe8b2092872ae2a31869760920c8e9fad4a392995edc72b",
+    "fill_reconciliation.xlsx": "64313625df5215e3c770ba7d3083b8e872f4ee46849426a191ff3914bb71a33c"
+  }
+}

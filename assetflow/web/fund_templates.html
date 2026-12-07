@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AssetFlow AX · 리밸런싱 파일 양식</title>
+  <link rel="stylesheet" href="/dashboard.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>AssetFlow <span class="brand-ax">AX</span></a>
+      <nav class="top-links" aria-label="주 메뉴"><a href="/">업무 대시보드</a><a href="/funds">펀드 관리</a></nav>
+    </div>
+  </header>
+  <main class="container fund-page">
+    <div class="page-heading">
+      <div>
+        <h1>리밸런싱 파일 작성 방법</h1>
+        <p>$scope · 빈 양식이 필요하면 내려받아 첫 번째 <strong>입력</strong> 시트에 작성하세요.</p>
+      </div>
+      <a class="button" href="$return_url">돌아가기</a>
+    </div>
+    <div class="fund-task-grid">
+      <section class="panel fund-task template-section">
+        <h2>현재 보유 내역 (매입 장부)</h2>
+        <p>펀드가 지금 보유 중인 매입 건별 잔여 수량과 원가를 적습니다.</p>
+        <a class="button primary" href="$lots_url">매입 장부 Excel 내려받기</a>
+        $lots_fields
+        <p>예시 <code>LOT-001 · 379800 · 2025-05-30 · 100주 · 18,950원</code></p>
+        <p>보유 종목의 기준일 평가액과 등록한 보유 현금의 합계가 등록 순자산과 일치해야 합니다.</p>
+      </section>
+      <section class="panel fund-task template-section">
+        <h2>목표 포트폴리오</h2>
+        <p>리밸런싱 후 도달하려는 종목별 목표 비중을 적습니다.</p>
+        <a class="button primary" href="$targets_url">목표 비중 Excel 내려받기</a>
+        $target_fields
+        <p>Excel에서 <strong>45%</strong>, CSV에서는 <strong>0.45</strong>로 입력하세요. 제외 종목은 행을 유지하고 목표 비중을 <strong>0%</strong>로 입력합니다.</p>
+      </section>
+    </div>
+    <section class="panel fund-task">
+      <h2>첨부하는 순서</h2>
+      <ol class="template-steps">
+        <li>펀드 관리에서 입력 대상 펀드의 코드, 순자산, 보유 현금을 확인합니다.</li>
+        <li>새 종목은 해당 펀드의 포트폴리오에 코드와 주문 기준가를 먼저 저장합니다.</li>
+        <li>입력 시트의 1행 영문 열 이름을 유지합니다.</li>
+        <li>리밸런싱 영역에서 두 파일을 업로드한 뒤 <strong>두 파일로 주문 생성</strong>을 누릅니다.</li>
+      </ol>
+      <p>여러 펀드를 한 파일에 작성할 수 있습니다. 이번 실행에서는 선택한 펀드만 처리합니다. 목표 비중 파일은 이번 주문에 적용됩니다.</p>
+      <a class="button" href="/funds#fund-rebalance">파일 첨부로 이동</a>
+    </section>
+  </main>
+</body>
+</html>

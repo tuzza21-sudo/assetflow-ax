@@ -16,6 +16,7 @@ from openpyxl.utils import get_column_letter
 
 
 ROOT = Path(__file__).resolve().parents[1]
+RUN_ID_PATTERN = re.compile(r"\d{8}T\d{12}Z-[a-f0-9]{12}")
 ISSUE_COLUMNS = ["severity", "code", "record", "detail", "next_step"]
 
 
@@ -42,6 +43,8 @@ class Result:
     narrative: str
     purpose: str
     templates: dict[str, Workbook] = field(default_factory=dict)
+    context: dict[str, str] = field(default_factory=dict)
+    attachments: dict[str, bytes] = field(default_factory=dict)
 
 
 class Inputs:
@@ -58,34 +61,42 @@ class Inputs:
         self.hashes[name] = sha256(data).hexdigest()
         return BytesIO(data)
 
+    def has_table(self, name: str) -> bool:
+        return any((self.directory / f"{name}.{suffix}").is_file() for suffix in ("csv", "xlsx"))
+
     def table(self, name: str, columns: str, *, keys: str = "", optional_empty=False):
         candidates = [f"{name}.csv", f"{name}.xlsx"]
         matches = [file for file in candidates if (self.directory / file).is_file()]
         if len(matches) != 1:
             raise InputError(f"{self.directory}: {name}.csv 또는 {name}.xlsx 중 하나가 필요합니다.")
         file = matches[0]
-        content = self.read(file)
-        try:
-            if file.endswith(".csv"):
-                frame = pd.read_csv(content, dtype=str, keep_default_na=False, encoding="utf-8-sig")
-            else:
-                frame = pd.read_excel(content, dtype=str, keep_default_na=False, engine="openpyxl")
-        except Exception as exc:
-            raise InputError(f"{file} 읽기 실패: {exc}") from exc
-        expected = columns.split()
-        missing = [column for column in expected if column not in frame.columns]
-        if missing:
-            raise InputError(f"{file}: 필수 열 누락 {', '.join(missing)}")
-        frame = frame[expected].apply(lambda column: column.str.strip())
-        if frame.empty and not optional_empty:
-            raise InputError(f"{file}: 데이터 행이 필요합니다.")
-        if keys:
-            key_columns = keys.split()
-            if frame[key_columns].eq("").any(axis=None):
-                raise InputError(f"{file}: 키 값이 비었습니다 ({keys}).")
-            if frame.duplicated(key_columns).any():
-                raise InputError(f"{file}: 중복 키가 있습니다 ({keys}).")
-        return frame
+        return parse_table(file, self.read(file), columns, keys=keys, optional_empty=optional_empty)
+
+
+def parse_table(file, content, columns, *, keys="", optional_empty=False):
+    try:
+        if file.lower().endswith(".csv"):
+            frame = pd.read_csv(content, dtype=str, keep_default_na=False, encoding="utf-8-sig")
+        elif file.lower().endswith(".xlsx"):
+            frame = pd.read_excel(content, dtype=str, keep_default_na=False, engine="openpyxl")
+        else:
+            raise InputError("CSV 또는 XLSX 파일이 필요합니다.")
+    except Exception as exc:
+        raise InputError(f"{file} 읽기 실패: {exc}") from exc
+    expected = columns.split()
+    missing = [column for column in expected if column not in frame.columns]
+    if missing:
+        raise InputError(f"{file}: 필수 열 누락 {', '.join(missing)}")
+    frame = frame[expected].apply(lambda column: column.str.strip())
+    if frame.empty and not optional_empty:
+        raise InputError(f"{file}: 데이터 행이 필요합니다.")
+    if keys:
+        key_columns = keys.split()
+        if frame[key_columns].eq("").any(axis=None):
+            raise InputError(f"{file}: 키 값이 비었습니다 ({keys}).")
+        if frame.duplicated(key_columns).any():
+            raise InputError(f"{file}: 중복 키가 있습니다 ({keys}).")
+    return frame
 
 
 def integer(value: str, *, minimum=0, maximum=999_999_999_999_999) -> int:
@@ -122,6 +133,15 @@ def source_date(value: str) -> date:
     return iso_date(value.removesuffix(" 00:00:00"))
 
 
+def broker_symbol(value: str) -> str:
+    code = value.strip().upper()
+    if re.fullmatch(r"A[0-9A-Z]{6}", code):
+        code = code[1:]
+    if not re.fullmatch(r"[0-9A-Z]{6}", code):
+        raise ValueError("국내 증권사 단축코드 6자리가 필요합니다.")
+    return code
+
+
 def convert(frame: pd.DataFrame, table: str, **parsers):
     for column, parse in parsers.items():
         values = []
@@ -150,6 +170,21 @@ def stamp():
 
 def json_bytes(payload) -> bytes:
     return (json.dumps(payload, ensure_ascii=False, indent=2, allow_nan=False) + "\n").encode("utf-8")
+
+
+def client_order_ref(batch, order):
+    return f"{batch.rsplit('-', 1)[-1]}-{order}"
+
+
+def save_json(path: Path, payload):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    pending = path.with_name(f".{path.name}-{uuid4().hex}.tmp")
+    try:
+        with pending.open("xb") as stream:
+            stream.write(json_bytes(payload))
+        pending.replace(path)
+    finally:
+        pending.unlink(missing_ok=True)
 
 
 def write_sheet(sheet, frame: pd.DataFrame):
@@ -196,12 +231,15 @@ def publish(result: Result, inputs: Inputs, workflow: str, output: Path, body: s
     base = output / workflow
     base.mkdir(parents=True, exist_ok=True)
     run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ-") + uuid4().hex[:12]
+    context = result.context.copy()
+    if context.get("stage") == "order_plan":
+        context["order_batch_id"] = run_id
     counts = {level: sum(issue.severity == level for issue in result.issues)
               for level in ("BLOCKER", "WARNING")}
     state = "BLOCKED" if counts["BLOCKER"] else "PENDING_REVIEW"
     draft = pd.DataFrame(
         [("문서 상태", state), ("업무", result.title), ("실행 ID", run_id),
-         ("용도", "시연용 초안. 담당자 검토용"), *result.metrics.items(), *counts.items()],
+         ("용도", "시연용 초안. 담당자 검토용"), *context.items(), *result.metrics.items(), *counts.items()],
         columns=["item", "value"],
     )
     stage = base / f".{run_id}.staging"
@@ -216,14 +254,24 @@ def publish(result: Result, inputs: Inputs, workflow: str, output: Path, body: s
             write_sheet(workbook.create_sheet("검토표", 0), draft)
             for name, frame in sheets.items():
                 sheet = workbook[name] if name in workbook.sheetnames else workbook.create_sheet(name)
+                if context.get("stage") == "order_plan" and name in {"Orders", "Broker_Ticket"}:
+                    frame = frame.assign(order_batch_id=run_id,
+                                         client_order_ref=[client_order_ref(run_id, order) for order in frame.order_id])
                 write_sheet(sheet, frame)
             workbook.save(stage / filename)
         narrative = f"[시연용 초안 | {state}]\n실행 ID {run_id}\n\n{body.strip()}\n"
         (stage / result.narrative_file).write_bytes(narrative.encode("utf-8"))
+        for filename, data in result.attachments.items():
+            attachment = stage / filename
+            if attachment.name != filename or filename == "review.json":
+                raise InputError(f"산출물의 파일 이름을 확인합니다 ({filename}).")
+            with attachment.open("xb") as stream:
+                stream.write(data)
         artifacts = {file.name: sha256(file.read_bytes()).hexdigest() for file in sorted(stage.iterdir())}
         manifest = {
             "schema_version": 1, "workflow": workflow, "run_id": run_id, "created_at_utc": stamp(),
             "status": state, "metrics": result.metrics, "issue_counts": counts,
+            "context": context,
             "issues": [asdict(issue) for issue in result.issues], "narrative_source": source,
             "input_sha256": inputs.hashes, "artifact_sha256": artifacts,
         }
@@ -235,6 +283,16 @@ def publish(result: Result, inputs: Inputs, workflow: str, output: Path, body: s
         stage.rmdir()
         raise
     return target
+
+
+def verified_artifact(bundle: Path, filename: str, expected: str) -> bytes:
+    path = (bundle / filename).resolve()
+    if Path(filename).name != filename or path.parent != bundle:
+        raise InputError(f"검토 파일 경로가 유효하지 않습니다 ({filename}).")
+    data = path.read_bytes()
+    if sha256(data).hexdigest() != expected:
+        raise InputError(f"검토 파일이 원본과 일치하지 않습니다 ({filename}).")
+    return data
 
 
 def review_bundle(bundle: Path, decision: str, reviewer: str, comment: str) -> Path:
@@ -249,8 +307,7 @@ def review_bundle(bundle: Path, decision: str, reviewer: str, comment: str) -> P
     if not reviewer.strip() or not comment.strip():
         raise InputError("검토자와 검토 의견을 입력해 주세요.")
     for filename, expected in manifest["artifact_sha256"].items():
-        if Path(filename).name != filename or sha256((bundle / filename).read_bytes()).hexdigest() != expected:
-            raise InputError(f"검토 파일이 원본과 일치하지 않습니다 ({filename}).")
+        verified_artifact(bundle, filename, expected)
     target = bundle / "review_decision.json"
     payload = {
         "run_id": manifest["run_id"], "decision": decision, "reviewer": reviewer.strip(),

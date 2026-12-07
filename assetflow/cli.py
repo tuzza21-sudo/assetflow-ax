@@ -18,8 +18,12 @@ WORKFLOWS = {
 }
 
 
+def sample_directory(workflow):
+    return ROOT / "samples" / ("rebalance_etf" if workflow == "rebalance" else workflow)
+
+
 def execute(workflow, input_dir, output, provider="template", as_of=None):
-    inputs = Inputs(input_dir if input_dir is not None else ROOT / "samples" / workflow)
+    inputs = Inputs(input_dir if input_dir is not None else sample_directory(workflow))
     result = WORKFLOWS[workflow](inputs, as_of)
     body, source = render(result, provider)
     path = publish(result, inputs, workflow, output, body, source)
@@ -42,7 +46,11 @@ def benchmark(args):
             times = []
             for _ in range(args.repeats):
                 start = perf_counter()
-                result, _ = execute(workflow, None, Path(temp))
+                result, bundle = execute(workflow, None, Path(temp))
+                if workflow == "rebalance":
+                    from assetflow.workflows.broker_receipt import demo_receipt, reconcile_receipt
+
+                    result, _ = reconcile_receipt(bundle, "broker_reply_demo.csv", demo_receipt(bundle), Path(temp))
                 times.append(perf_counter() - start)
             seconds = median(times)
             findings = Counter((issue.code, issue.record) for issue in result.issues)
@@ -89,16 +97,54 @@ def main(argv=None):
     review.add_argument("decision", choices=["approve", "reject"])
     review.add_argument("--reviewer", required=True)
     review.add_argument("--comment", required=True)
+    receipt = commands.add_parser("reconcile", help="증권사 회신 파일을 원주문과 대조")
+    receipt.add_argument("bundle", type=Path, help="체결 회신을 받을 리밸런싱 주문 배치")
+    receipt.add_argument("--fills", type=Path, required=True, help="증권사 회신 CSV 또는 XLSX")
+    receipt.add_argument("--layout", type=Path, help="증권사 열 연결·시트·헤더 행을 지정하는 JSON")
+    receipt.add_argument("--order-links", type=Path, help="증권사 주문번호와 원주문을 연결하는 CSV 또는 XLSX")
+    receipt.add_argument("--output-dir", type=Path, default=ROOT / "outputs")
+    sample = commands.add_parser("broker-sample", help="해당 주문 배치의 모의 회신 CSV를 생성")
+    sample.add_argument("bundle", type=Path)
+    sample.add_argument("--output", type=Path, required=True)
     bench = commands.add_parser("benchmark", help="샘플 자동화 소요 시간과 검출 건수 측정")
     bench.add_argument("workflow", choices=["all", *WORKFLOWS])
     bench.add_argument("--repeats", type=int, default=5)
     bench.add_argument("--manual-seconds", type=float, help="같은 업무에서 직접 측정한 수동 작업 시간")
     bench.add_argument("--manual-missed", type=int, help="정답표 기준 수동 작업 누락 건수")
     bench.add_argument("--record", type=Path, help="JSON 측정 결과 경로")
+    web = commands.add_parser("web", help="브라우저에서 로컬 대시보드 열기")
+    web.add_argument("--port", type=int, default=8765)
+    web.add_argument("--no-browser", action="store_true", help="서버만 시작")
     args = parser.parse_args(argv)
     try:
-        if args.command == "review":
+        if args.command == "web":
+            from assetflow.dashboard import serve
+
+            if not 0 <= args.port <= 65535:
+                raise InputError("--port는 0~65535 범위여야 합니다.")
+            serve(args.port, open_browser=not args.no_browser)
+        elif args.command == "review":
             print(review_bundle(args.bundle, args.decision, args.reviewer, args.comment))
+        elif args.command == "reconcile":
+            from assetflow.workflows.broker_format import BrokerFormat, MAX_RECEIPT_BYTES
+            from assetflow.workflows.broker_receipt import reconcile_receipt
+
+            for file in (args.fills, args.order_links):
+                if file and file.stat().st_size > MAX_RECEIPT_BYTES:
+                    raise InputError("회신과 연결표를 각각 4MB 이내로 저장해 주세요.")
+            layout = BrokerFormat(**json.loads(args.layout.read_bytes())) if args.layout else None
+            links = (args.order_links.name, args.order_links.read_bytes()) if args.order_links else None
+            _, bundle = reconcile_receipt(args.bundle, args.fills.name, args.fills.read_bytes(), args.output_dir,
+                                          layout=layout, links=links)
+            print(bundle.resolve())
+        elif args.command == "broker-sample":
+            from assetflow.workflows.broker_receipt import demo_receipt
+
+            data = demo_receipt(args.bundle)
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            with args.output.open("xb") as stream:
+                stream.write(data)
+            print(args.output.resolve())
         elif args.command == "benchmark":
             if args.workflow == "all" and args.manual_missed is not None:
                 raise InputError("수동 누락 건수는 단일 업무에서 기록해 주세요.")

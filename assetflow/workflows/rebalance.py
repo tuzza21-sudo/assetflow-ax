@@ -65,6 +65,11 @@ def reconcile(orders: pd.DataFrame, fills: pd.DataFrame, issues: list[Issue]) ->
 
 
 def run(inputs: Inputs, _as_of=None) -> Result:
+    if (inputs.directory / "passive_case.json").is_file():
+        from assetflow.workflows.passive import run as run_passive
+
+        return run_passive(inputs)
+
     positive = lambda value: integer(value, minimum=1)
     accounts = convert(inputs.table("accounts", "account_id account_type cash minimum_cash", keys="account_id"),
                        "accounts", cash=integer, minimum_cash=integer)

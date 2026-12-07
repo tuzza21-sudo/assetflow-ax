@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "workflow": "rebalance",
+  "run_id": "20261207T134729837301Z-e4c748d88624",
+  "created_at_utc": "2026-12-07T13:47:29+00:00",
+  "status": "PENDING_REVIEW",
+  "metrics": {
+    "nav_krw": 100000000000,
+    "order_count": 4,
+    "buy_notional_krw": 1100053945,
+    "sell_notional_krw": 2100000260,
+    "estimated_cost_krw": 640012,
+    "projected_cash_krw": 1999507838
+  },
+  "issue_counts": {
+    "BLOCKER": 0,
+    "WARNING": 0
+  },
+  "context": {
+    "fund_name": "AssetFlow 멀티에셋 ETF 모의 1호",
+    "benchmark": "멀티에셋 ETF 모의 정책 비중",
+    "announcement_date": "2025-06-26",
+    "price_date": "2025-06-27",
+    "trade_date": "2025-06-30",
+    "effective_date": "2025-07-01",
+    "settlement_date": "2025-07-02",
+    "quote_source": "네이버페이 증권 일별 원종가·거래량",
+    "announcement_url": "https://regulation.krx.co.kr/contents/RGL/03/03060101/RGL03060101.jsp",
+    "scenario": "월말에 주식·국채·금·단기금리 ETF의 실제 보유 비중을 모의 정책 비중으로 되돌리는 사례입니다. 목표 비중과 매입 장부는 시연 가정입니다.",
+    "stage": "order_plan",
+    "account_id": "FUND-ETF-01",
+    "demo_case_id": "krx-etf-multi-2025-06",
+    "portfolio_type": "multi_asset_etf",
+    "announcement_label": "정책 점검",
+    "source_label": "거래소 ETF 매매 기준",
+    "correlation_period": "2025-03-28 ~ 2025-06-27",
+    "correlation_observations": "60",
+    "order_batch_id": "20261207T134729837301Z-e4c748d88624"
+  },
+  "issues": [],
+  "narrative_source": "template",
+  "input_sha256": {
+    "passive_case.json": "e9f89692c470d3df3c6dcdbbd13e5cc54d9573945fa2886887b6003fdd35846b",
+    "prices.csv": "0294ad7dc1962be8399dc64bb0f36aa46bfadb6f681f974eb59776452ce98492",
+    "targets.csv": "7729b14d60075abb936d9fd80ee3ad5c9fd99bb0c6bf41e1e731ae7b1ce9394e",
+    "holdings.csv": "491314b8b6d7a23940aa85dded63e59f627d09a3913e60f9e44c3f6fe2ac4732",
+    "cost_lots.csv": "ad9de2df601959b19ad55cd5e513b7d4518c5230b556179cfd3cda555d8d2cc1",
+    "universe.csv": "5fb3a4523fb9cbeec3f60062a3b23c9d04be976fdf632ccb166ecafccd849295",
+    "history.csv": "387f09c523b62f2221f849130dec66a7fc579fe4c0f8ab297dd5e6afbe4a254b"
+  },
+  "artifact_sha256": {
+    "broker_email_draft.txt": "a0b67a836616eaa845a5dd785b3bb4e4b7b127a12960ec9dbe3938ddff9abb5f",
+    "broker_orders_draft.xlsx": "c6cc48c7d06818ad2ee90cb920d34301cb5817a6783330d27712c498059296db"
+  }
+}

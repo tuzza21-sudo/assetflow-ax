@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "workflow": "rebalance",
+  "run_id": "20261207T062338715956Z-144167bb15a4",
+  "created_at_utc": "2026-12-07T06:23:38+00:00",
+  "status": "PENDING_REVIEW",
+  "metrics": {
+    "nav_krw": 100000000000,
+    "order_count": 19,
+    "fill_count": 18,
+    "unfilled_order_count": 3,
+    "expected_settlement_cash_krw": 1062348933
+  },
+  "issue_counts": {
+    "BLOCKER": 0,
+    "WARNING": 3
+  },
+  "context": {
+    "fund_name": "AssetFlow KOSPI 200 패시브 모의 펀드",
+    "benchmark": "KOSPI 200",
+    "announcement_date": "2025-05-27",
+    "price_date": "2025-06-11",
+    "trade_date": "2025-06-12",
+    "effective_date": "2025-06-13",
+    "settlement_date": "2025-06-16",
+    "quote_source": "네이버페이 증권 일별 원종가·거래량",
+    "announcement_url": "https://www.kif.re.kr/KIF/Publication/OthersDetail.aspx?ControlNo=349279&NodeID=402",
+    "scenario": "공개 정기변경·과거 시세 기반 모의 펀드. 보유·원가·목표비중·체결은 시연 가정.",
+    "stage": "broker_reconciliation",
+    "demo_case_id": "krx-k200-2025-06",
+    "order_batch_id": "20261207T062338406277Z-da41dfd54f53",
+    "receipt_filename": "broker_reply_demo.csv"
+  },
+  "issues": [
+    {
+      "severity": "WARNING",
+      "code": "FILL_PENDING",
+      "record": "RB0016",
+      "detail": "0주 체결 / 2375주 주문",
+      "next_step": "미체결 잔량 상태를 확인합니다."
+    },
+    {
+      "severity": "WARNING",
+      "code": "FILL_PENDING",
+      "record": "RB0018",
+      "detail": "0주 체결 / 63주 주문",
+      "next_step": "미체결 잔량 상태를 확인합니다."
+    },
+    {
+      "severity": "WARNING",
+      "code": "FILL_PENDING",
+      "record": "RB0019",
+      "detail": "500주 체결 / 604주 주문",
+      "next_step": "미체결 잔량 상태를 확인합니다."
+    }
+  ],
+  "narrative_source": "broker-file",
+  "input_sha256": {
+    "review.json": "e4439f1de3d4dc6d398eaeddea07751e1c8e2c3be2935d70cd91c1a34e582c2c",
+    "broker_orders_draft.xlsx": "d17b183a88bc1c4a1d0cf4c5cc462d751d2cee851a14d5b4ab70e69ef6ea473e",
+    "broker_fills_received.csv": "d4208facea75c2d069b6e3fdf065ce7f369dd9e00b3ee2ef6fd28f9cbdea6997"
+  },
+  "artifact_sha256": {
+    "broker_fills_received.csv": "d4208facea75c2d069b6e3fdf065ce7f369dd9e00b3ee2ef6fd28f9cbdea6997",
+    "broker_orders_draft.xlsx": "d17b183a88bc1c4a1d0cf4c5cc462d751d2cee851a14d5b4ab70e69ef6ea473e",
+    "broker_reconciliation_summary.txt": "325d2e32fe8dde0bc0c7d6193fc290a20ccaa10c1e01d9382f9d6f8162676636",
+    "fill_reconciliation.xlsx": "092ca9d9a5051701235853af1e2ec0be68837560770ab71744aa66a7a8ed8cc4"
+  }
+}

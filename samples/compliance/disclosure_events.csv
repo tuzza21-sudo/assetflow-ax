@@ -1,0 +1,5 @@
+event_id,fund_id,event_type,event_on,subject,detail,manager_history,writeoff_rate,internal_due_on,filed_on,filing_ref
+DISC-001,FUND01,MANAGER_CHANGE,2025-11-24,김시연,대표 운용인력이 변경되었습니다.,시연 주식형 펀드 운용 규모 500억 원 및 운용기간 수익률 4.2%,,,,
+DISC-002,FUND02,REDEMPTION_DELAY,2025-11-25,,환매 대상 자산의 거래 정지로 환매 연기를 결정했습니다.,,,,2025-11-25,모의공시-001
+DISC-003,FUND02,REDEMPTION_RESUME,2025-11-26,,,,,,,
+DISC-004,FUND01,QUARTERLY_REPORT,2025-09-30,,,,,2025-11-25,,

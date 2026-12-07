@@ -1,0 +1,3 @@
+erp_entry_id,source_fund_code,period_end,fee_type,settlement_ref,amount_krw
+JV-5241,ERP-1001,2026-11-30,MANAGEMENT,FEE-NOV-01,12500000
+JV-5242,ERP-1002,2026-11-30,MANAGEMENT,FEE-NOV-02,7950000

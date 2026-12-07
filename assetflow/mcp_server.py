@@ -1,10 +1,9 @@
 import json
-import re
 
 from mcp.server.fastmcp import FastMCP
 
-from assetflow.cli import WORKFLOWS
-from assetflow.core import ROOT
+from assetflow.cli import WORKFLOWS, sample_directory
+from assetflow.core import ROOT, RUN_ID_PATTERN
 
 
 server = FastMCP("assetflow")
@@ -15,13 +14,13 @@ def sample_inputs(workflow: str) -> list[str]:
     """List filenames in a versioned synthetic sample for the selected workflow."""
     if workflow not in WORKFLOWS:
         raise ValueError(f"workflow must be one of {', '.join(WORKFLOWS)}")
-    return sorted(file.name for file in (ROOT / "samples" / workflow).iterdir() if file.is_file())
+    return sorted(file.name for file in sample_directory(workflow).iterdir() if file.is_file())
 
 
 @server.tool()
 def review_summary(workflow: str, run_id: str) -> dict:
     """Return the review status, alert types and artifact names for a Claude demo run."""
-    if workflow not in WORKFLOWS or not re.fullmatch(r"\d{8}T\d{12}Z-[a-f0-9]{12}", run_id):
+    if workflow not in WORKFLOWS or not RUN_ID_PATTERN.fullmatch(run_id):
         raise ValueError("Use a supported workflow and the run ID printed by the demo command.")
     root = ROOT / "outputs" / "claude"
     manifest_path = (root / workflow / run_id / "review.json").resolve()

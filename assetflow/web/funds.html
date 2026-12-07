@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>AssetFlow AX · 펀드 관리</title>
+  <link rel="stylesheet" href="/dashboard.css">
+  <script src="/funds.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        AssetFlow <span class="brand-ax">AX</span>
+      </a>
+      <nav class="top-links" aria-label="주 메뉴">
+        <a href="/">업무 대시보드</a>
+        <a href="/funds" aria-current="page">펀드 관리</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container fund-page">
+    <div class="page-heading">
+      <div>
+        <h1>펀드 관리</h1>
+        <p>펀드별 운용 규모와 한도를 저장한 뒤 실행할 펀드를 선택하세요.</p>
+      </div>
+      <div class="fund-overview" aria-label="등록 현황">
+        <span>등록 펀드 <strong>$count개</strong></span>
+        <span>합산 순자산 <strong>$total_eok억 원</strong></span>
+      </div>
+    </div>
+    $message
+    <section class="panel fund-registry" aria-labelledby="registry-title">
+      <form action="/funds/save" method="post">
+        <input type="hidden" name="csrf" value="$token">
+        <div class="panel-heading">
+          <div><h2 id="registry-title">등록 펀드</h2><p>금액은 억 원, 공모주 한도는 주 단위입니다. 현금 항목을 비우면 보유 현금 1%, 최소 현금 최대 0.5%를 적용합니다.</p></div>
+          <div class="actions">
+            <button class="button" type="button" id="fund-add">펀드 추가</button>
+            <button class="button primary" type="submit">펀드 저장</button>
+          </div>
+        </div>
+        <div class="table-wrap" tabindex="0" aria-label="펀드 입력 표">
+          <table class="fund-table">
+            <thead>$headers</thead>
+            <tbody id="fund-rows">$rows</tbody>
+          </table>
+        </div>
+        <template id="fund-row-template">$blank_row</template>
+      </form>
+    </section>
+
+    <div class="fund-task-grid">
+      <section class="panel fund-task" id="fund-rebalance" aria-labelledby="rebalance-title">
+        <h2 id="rebalance-title">펀드별 리밸런싱</h2>
+        <p>현재 보유 수량과 목표 비중을 대조해 선택한 펀드마다 주문 초안을 생성합니다.</p>
+        $portfolio_targets
+        <form action="/funds/rebalance" method="post" enctype="multipart/form-data">
+          <input type="hidden" name="csrf" value="$token">
+          $rebal_selection
+          <div class="fund-uploads">
+            <div class="fund-upload-fields">
+              <label><strong>1. 현재 보유 내역 업로드</strong><input type="file" name="lots" accept=".csv,.xlsx" required></label>
+              <p>매입 장부의 종목별 잔여 보유 수량을 합산합니다.</p>
+              <label><strong>2. 목표 포트폴리오 업로드</strong><input type="file" name="targets" accept=".csv,.xlsx" required></label>
+              <p>목표 비중을 기준 시세로 주문 수량에 환산하고 현재 보유 수량과 비교합니다.</p>
+            </div>
+          </div>
+          <button class="button primary" type="submit" name="rebalance_mode" value="files">두 파일로 주문 생성</button>
+          <details class="fund-uploads">
+            <summary>빈 양식과 작성 안내</summary>
+            <div class="actions fund-template-actions">
+              <a class="button" href="/funds/template?kind=lots">현재 보유 내역 양식</a>
+              <a class="button" href="/funds/template?kind=targets">목표 포트폴리오 양식</a>
+              <a class="button" href="/funds/templates" target="_blank" rel="noopener">작성 방법</a>
+            </div>
+          </details>
+          <div class="fund-demo-action">
+            <p>시연에서는 모의 보유 장부와 저장한 목표 비중을 사용합니다.</p>
+            <button class="button" type="submit" name="rebalance_mode" value="demo" formnovalidate>파일 없이 시연</button>
+          </div>
+        </form>
+      </section>
+      <section class="panel fund-task" aria-labelledby="ipo-title">
+        <h2 id="ipo-title">공모주 계좌별 배분</h2>
+        <p>받은 전체 수량을 선택한 펀드의 순자산 비율과 배분 한도로 나눕니다.</p>
+        <p>초기 입력값은 과거 상장 종목의 시연 예시입니다.</p>
+        <form action="/funds/ipo" method="post">
+          <input type="hidden" name="csrf" value="$token">
+          <div class="offering-fields">$ipo_fields</div>
+          $ipo_selection
+          <button class="button primary" type="submit">선택 펀드에 배분</button>
+        </form>
+      </section>
+    </div>
+
+    <section id="fund-results" class="panel fund-results" aria-labelledby="fund-results-title">
+      <div class="panel-heading"><h2 id="fund-results-title">최근 산출물</h2></div>
+      $results
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,5 @@
+symbol,security_name,old_target_weight,target_weight,event_code,reason
+379800,KODEX 미국S&P500,0.45,0.45,SAME,월말 점검에서 미국 주식 비중을 정책 비중으로 조정
+411060,ACE KRX금현물,0.15,0.15,SAME,월말 점검에서 금 비중을 정책 비중으로 조정
+423160,KODEX KOFR금리액티브(합성),0.13,0.13,SAME,월말 점검에서 단기금리 비중을 정책 비중으로 조정
+471230,KODEX 국고채10년액티브,0.25,0.25,SAME,월말 점검에서 국내 국채 비중을 정책 비중으로 조정
