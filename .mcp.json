@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "assetflow": {
+      "type": "stdio",
+      "command": "python",
+      "args": ["-m", "assetflow.mcp_server"]
+    }
+  }
+}

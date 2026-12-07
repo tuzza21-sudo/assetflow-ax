@@ -1,0 +1,5 @@
+account_id,symbol,target_weight
+FUND01,DEMO-A,0.40
+FUND01,DEMO-B,0.35
+MAND01,DEMO-A,0.50
+MAND01,DEMO-B,0.30

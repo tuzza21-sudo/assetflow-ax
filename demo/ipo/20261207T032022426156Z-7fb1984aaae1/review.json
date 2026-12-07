@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "workflow": "ipo",
+  "run_id": "20261207T032022426156Z-7fb1984aaae1",
+  "created_at_utc": "2026-12-07T03:20:22+00:00",
+  "status": "PENDING_REVIEW",
+  "metrics": {
+    "offering_count": 2,
+    "awarded_qty": 25,
+    "allocated_qty": 25,
+    "oms_order_count": 5
+  },
+  "issue_counts": {
+    "BLOCKER": 0,
+    "WARNING": 1
+  },
+  "issues": [
+    {
+      "severity": "WARNING",
+      "code": "SELL_RESTRICTED",
+      "record": "IPO-D01/FUND02",
+      "detail": "3주 매도 초안 제외",
+      "next_step": "매도 제한과 해제 조건을 확인합니다."
+    }
+  ],
+  "narrative_source": "template",
+  "input_sha256": {
+    "bookbuilding.csv": "73f10f7068df75c25894f84ecac9f3554fc73e872e2181de317e5d39ee3073ec",
+    "awards.csv": "17708f41b10012099aa35da0efdc05e2dc8e8f2a2ca5a8cfd8286574330a2222",
+    "account_rules.csv": "7dd14c78bdfdb64a03046034f4cd82df7b00cf17ae909f3a1ad80f998568c54b"
+  },
+  "artifact_sha256": {
+    "ipo_allocation.xlsx": "523ab02b4c2eaf7ced6f5a3f3651e783a1a3ed6e38f37b61dee0434715ab29e6",
+    "ipo_email_draft.txt": "844446bd4f4c6127e7eca0d7d0da4ca709308d43fe28dcd575e9ef0ee717cdaa",
+    "oms_sell_draft.xlsx": "55da7d543abd708cfdaf9a8a26eeee0ca626e24c892d0aa9c31dbd7e83976808"
+  }
+}

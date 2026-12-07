@@ -1,0 +1,1 @@
+"""Standalone investment operations workflows."""

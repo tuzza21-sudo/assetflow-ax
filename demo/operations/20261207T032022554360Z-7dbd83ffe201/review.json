@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "workflow": "operations",
+  "run_id": "20261207T032022554360Z-7dbd83ffe201",
+  "created_at_utc": "2026-12-07T03:20:22+00:00",
+  "status": "BLOCKED",
+  "metrics": {
+    "as_of": "2026-12-03",
+    "account_count": 2,
+    "daily_nav_krw": 1614000,
+    "period_trade_count": 3,
+    "period_net_external_flow_krw": 50000
+  },
+  "issue_counts": {
+    "BLOCKER": 2,
+    "WARNING": 0
+  },
+  "issues": [
+    {
+      "severity": "BLOCKER",
+      "code": "CASH_SOURCE",
+      "record": "2026-12-03/FUND01/BUY/TR003",
+      "detail": "원천 금액 -20000 / 원장 금액 -19000",
+      "next_step": "거래·자금흐름의 참조번호와 원장 전표를 확인합니다."
+    },
+    {
+      "severity": "BLOCKER",
+      "code": "CASH_CLOSE",
+      "record": "2026-12-03/FUND01",
+      "detail": "보고 마감 현금과 원장 계산값의 차이 1,000원",
+      "next_step": "기초 잔액과 당일 거래·수수료·입출금을 재확인합니다."
+    }
+  ],
+  "narrative_source": "template",
+  "input_sha256": {
+    "nav.csv": "a42777cc8108ff6f35fa3bf9e03cc11eca4c486e7d2639df81031669473e1fa8",
+    "cash_flows.csv": "d788f65a353124d53712c1a9c0e6ee5c47f34031e3bfa42b17ae4dffeeb0c969",
+    "trades.csv": "0be1928575f518aeaeb1437d3d753b3051c0bccfc3edbb776d4f3c274d5615d7",
+    "ledger.csv": "f08b81a60dbde30cc15ce447fd26e170dc34c05ad7e97af82f96221d03e49698",
+    "holdings.csv": "48a59eb492238282dbc43bcfd51562e4bc83a02cd5d3c38dac35210e1c883535"
+  },
+  "artifact_sha256": {
+    "daily_cash_report.xlsx": "4e90ec5c921f45daf56410d7aa5b4ee7044a40f8cf0be75fcb00ccd3e9fd4496",
+    "operations_report.xlsx": "d6f9dff84aa7539f1703d5d2a060beb4c245fabe49edf8f7857b79aa77d53952",
+    "portfolio_commentary_draft.txt": "fb4eb124ba6639d753a2c5fa8b74dc305a20822aaacfaeab7c88f26a1c5df343"
+  }
+}

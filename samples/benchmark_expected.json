@@ -1,0 +1,19 @@
+{
+  "rebalance": [
+    ["FILL_PENDING", "RB0001"],
+    ["FILL_LIMIT", "RB0002"]
+  ],
+  "ipo": [
+    ["SELL_RESTRICTED", "IPO-D01/FUND02"]
+  ],
+  "operations": [
+    ["CASH_SOURCE", "2026-12-03/FUND01/BUY/TR003"],
+    ["CASH_CLOSE", "2026-12-03/FUND01"]
+  ],
+  "compliance": [
+    ["REQUIRED", "FUND02 (원천 3행)"],
+    ["INVALID_VALUE", "FUND02 (원천 3행)"],
+    ["NAV_TIE_OUT", "MAND01 (원천 4행)"],
+    ["UNMAPPED_ACCOUNT", "EXT03 (원천 5행)"]
+  ]
+}

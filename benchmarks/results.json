@@ -1,0 +1,90 @@
+{
+  "repeat_count": 5,
+  "workflow_results": {
+    "rebalance": {
+      "automated_seconds_median": 0.0975,
+      "automated_seconds_samples": [
+        0.1162,
+        0.0969,
+        0.0987,
+        0.0971,
+        0.0975
+      ],
+      "detected_issue_codes": {
+        "FILL_PENDING": 1,
+        "FILL_LIMIT": 1
+      },
+      "blockers": 1,
+      "warnings": 1,
+      "expected_findings": 2,
+      "automated_missed": 0,
+      "automated_unexpected": 0,
+      "manual_seconds": null,
+      "manual_missed": null
+    },
+    "ipo": {
+      "automated_seconds_median": 0.086,
+      "automated_seconds_samples": [
+        0.1384,
+        0.086,
+        0.086,
+        0.088,
+        0.0852
+      ],
+      "detected_issue_codes": {
+        "SELL_RESTRICTED": 1
+      },
+      "blockers": 0,
+      "warnings": 1,
+      "expected_findings": 1,
+      "automated_missed": 0,
+      "automated_unexpected": 0,
+      "manual_seconds": null,
+      "manual_missed": null
+    },
+    "operations": {
+      "automated_seconds_median": 0.1661,
+      "automated_seconds_samples": [
+        0.156,
+        0.1661,
+        0.1778,
+        0.1702,
+        0.157
+      ],
+      "detected_issue_codes": {
+        "CASH_SOURCE": 1,
+        "CASH_CLOSE": 1
+      },
+      "blockers": 2,
+      "warnings": 0,
+      "expected_findings": 2,
+      "automated_missed": 0,
+      "automated_unexpected": 0,
+      "manual_seconds": null,
+      "manual_missed": null
+    },
+    "compliance": {
+      "automated_seconds_median": 0.0721,
+      "automated_seconds_samples": [
+        0.0727,
+        0.0721,
+        0.0714,
+        0.0712,
+        0.073
+      ],
+      "detected_issue_codes": {
+        "REQUIRED": 1,
+        "INVALID_VALUE": 1,
+        "NAV_TIE_OUT": 1,
+        "UNMAPPED_ACCOUNT": 1
+      },
+      "blockers": 4,
+      "warnings": 0,
+      "expected_findings": 4,
+      "automated_missed": 0,
+      "automated_unexpected": 0,
+      "manual_seconds": null,
+      "manual_missed": null
+    }
+  }
+}

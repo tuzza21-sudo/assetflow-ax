@@ -1,0 +1,3 @@
+account_id,account_type,cash,minimum_cash
+FUND01,FUND,200000,100000
+MAND01,MANDATE,150000,80000

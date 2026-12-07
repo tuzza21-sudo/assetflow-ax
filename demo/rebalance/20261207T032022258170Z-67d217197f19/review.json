@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "workflow": "rebalance",
+  "run_id": "20261207T032022258170Z-67d217197f19",
+  "created_at_utc": "2026-12-07T03:20:22+00:00",
+  "status": "BLOCKED",
+  "metrics": {
+    "account_count": 2,
+    "order_count": 4,
+    "fill_count": 5
+  },
+  "issue_counts": {
+    "BLOCKER": 1,
+    "WARNING": 1
+  },
+  "issues": [
+    {
+      "severity": "WARNING",
+      "code": "FILL_PENDING",
+      "record": "RB0001",
+      "detail": "8주 체결 / 10주 주문",
+      "next_step": "미체결 잔량 상태를 확인합니다."
+    },
+    {
+      "severity": "BLOCKER",
+      "code": "FILL_LIMIT",
+      "record": "RB0002",
+      "detail": "한도 가격을 벗어난 개별 체결이 있습니다.",
+      "next_step": "브로커 체결가를 확인합니다."
+    }
+  ],
+  "narrative_source": "template",
+  "input_sha256": {
+    "accounts.csv": "8077e76df9c21fd11a58da74c3845d0af93377139643b9ef8bb9bab49c81b131",
+    "prices.csv": "af7e483595e1b8602c7209282cd8075e9a5f197ac2dcfff2b881c704e96193ea",
+    "holdings.csv": "767f8d36ee8f33471c9eb175bd499f29d7592ce54b078853d099c7c96b767df2",
+    "targets.csv": "c0fbda2921fe3e2bc96a38b1ce55fae440d5b2591ffb6990989bc500d21c22ff",
+    "fills.csv": "f33baf62c63fd98e10f7545b1bc170df905380ce6a5f446a01cd6619ac693450"
+  },
+  "artifact_sha256": {
+    "broker_email_draft.txt": "6eefaca6561ef0a8771ea23945cce66c4a24893e145c3a2a44343884e019bc48",
+    "broker_orders_draft.xlsx": "58a197c78d2c698da5b7f03965300cf850646d885523d82197891003bcfe9b12",
+    "fill_reconciliation.xlsx": "40048aa595f91c71636fa7cddd2245787c2b59b864cc79783da7953b2de52040"
+  }
+}
