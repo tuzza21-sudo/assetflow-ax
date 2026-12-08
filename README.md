@@ -2,9 +2,17 @@
 
 AssetFlow AX는 자산운용사의 주문·공모주·자금·회계·공시 업무를 자동화하는 Python 프로젝트입니다. 네 업무는 각각 실행할 수 있고, 한 명령으로 전체 샘플을 재현할 수 있습니다. 상품 코드와 일부 과거 시세는 공개 자료를 사용하며, 운용 장부·계좌·체결·회계 및 보고 데이터는 시연용입니다. [핵심 기능과 실행 흐름](docs/PROJECT_SUMMARY.md)
 
+## 시연 화면
+
+1,000억 원 멀티에셋 ETF 모의 펀드의 체결 대조 화면입니다. KOFR ETF 주문 9,039주 중 4,389주가 체결됐고, 잔량 4,650주와 체결금액 485,577,015원을 대조표에서 확인할 수 있습니다.
+
+[![리밸런싱 체결 대조 대시보드](docs/screenshots/rebalance.png)](docs/screenshots/rebalance.png)
+
+[공모주 계좌별 배분 화면](docs/screenshots/ipo.png) · [펀드회계·ERP 보수 대사 화면](docs/screenshots/erp.png) · [의무 공시 관리 화면](docs/screenshots/disclosures.png)
+
 ## 브라우저에서 실행
 
-프로젝트의 가상환경을 준비한 뒤 Windows에서 [start_dashboard.cmd](start_dashboard.cmd)를 더블클릭하면 브라우저가 열립니다. 실행 창을 열어 둔 상태에서 [로컬 대시보드](http://127.0.0.1:8765/)를 사용합니다.
+저장소를 내려받아 Python 환경을 준비한 뒤 Windows에서 [start_dashboard.cmd](start_dashboard.cmd)를 더블클릭합니다. 실행한 PC의 [로컬 대시보드](http://127.0.0.1:8765/)에서 주문 생성, 업로드, 결과 대조를 직접 시험할 수 있습니다. [가상환경 설정](#터미널에서-실행)
 
 - **전체 샘플 실행**으로 네 업무를 돌리거나, 원하는 업무를 선택하고 **이 업무 실행**을 누릅니다.
 - 리밸런싱에서는 **주문 생성**으로 원주문 배치를 만들고, **증권사 체결 회신**에서 받은 CSV/XLSX를 올립니다. 대조표에서 원주문 수량, 분할 체결 합계, 미체결 잔량, 체결금액을 확인합니다. **증권사 양식 설정**에서 회신 파일의 열 이름, 시트, 헤더 행을 지정할 수 있습니다. **모의 회신 내려받기**로 시연할 수 있습니다. [리밸런싱 계산과 1,000억 원 펀드 예시](docs/PROJECT_SUMMARY.md#리밸런싱-자동화) · [회신 파일 양식](samples/rebalance_passive/README.md#증권사-회신-가져오기)
@@ -114,6 +122,8 @@ $assetflowMissed = Read-Host "직접 점검한 검출 누락 건수"
 ```
 
 ## Claude API와 Claude Code
+
+웹 대시보드와 기본 CLI는 Python으로 실행합니다. Claude Code는 프로젝트의 스킬과 로컬 MCP 서버로 같은 업무를 실행하고 결과를 조회할 수 있는 선택 경로입니다.
 
 추가 패키지를 설치하고 가상환경을 활성화한 상태에서 Claude Code를 시작합니다.
 
