@@ -81,4 +81,4 @@
 | 일상 운용 점검 | 주문 전·후로 적용 법령과 펀드별 규약·일임 가이드라인에 따른 투자 한도, 제한 자산, 이해관계인 거래 등을 확인합니다. 규칙의 적용 대상·근거·시행일과 예외 검토 이력을 관리합니다. [자본시장법 제81조](https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1032434503) · [제84조](https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1030946789) |
 | 내부통제·검사 대응 | 제출 수치의 원천과 규칙 버전, 작성·승인 이력, 제출본·접수증, 위반 및 시정 이력을 관리합니다. [금융사지배구조법 제24·25조](https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1010081843) · [자본시장법 제60조](https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1033685373) · [제419조](https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1032434951) |
 
-채용 공고의 문구에서 명시된 구현 범위는 **감독당국 보고 데이터 작성과 검증**입니다. 보고 수치 계산과 승인 차단은 Python 규칙으로 처리하고, LLM은 검증 결과나 운용보고 문장의 초안을 작성하는 데 활용할 수 있습니다.
+감독보고 기능은 **보고 데이터 작성과 검증**을 지원합니다. Python 규칙이 보고 수치를 계산하고 검토 차단 조건을 적용하며, LLM은 선택 기능으로 검증 결과나 운용보고 문장의 초안을 작성합니다.

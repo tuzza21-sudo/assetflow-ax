@@ -1,6 +1,6 @@
 # AssetFlow AX
 
-운용사 면접에서 시연할 수 있는 Python 자산운용 업무 자동화 포트폴리오입니다. 네 업무는 각각 실행할 수 있고, 한 명령으로 전체 샘플을 재현할 수 있습니다. 상품 코드와 일부 과거 시세는 공개 자료를 사용하며, 운용 장부·계좌·체결·회계 및 보고 데이터는 시연용입니다. [핵심 기능과 면접 시연 요약](docs/PROJECT_SUMMARY.md)
+AssetFlow AX는 자산운용사의 주문·공모주·자금·회계·공시 업무를 자동화하는 Python 프로젝트입니다. 네 업무는 각각 실행할 수 있고, 한 명령으로 전체 샘플을 재현할 수 있습니다. 상품 코드와 일부 과거 시세는 공개 자료를 사용하며, 운용 장부·계좌·체결·회계 및 보고 데이터는 시연용입니다. [핵심 기능과 실행 흐름](docs/PROJECT_SUMMARY.md)
 
 ## 브라우저에서 실행
 
@@ -13,6 +13,18 @@
 - 브라우저에서 실행한 결과는 터미널에서 실행한 결과와 같은 `outputs/`에 저장됩니다. 새로 복제한 저장소에서는 함께 제공하는 `demo/` 결과를 바로 볼 수 있습니다.
 
 터미널에서 서버를 시작하려면 `.\.venv\Scripts\python.exe -m assetflow web`을 실행합니다.
+
+### Playwright 브라우저 자동화
+
+[리밸런싱 브라우저 테스트](tests/browser/test_rebalance_playwright.py)는 담당자가 화면에서 하는 **원주문 생성 → 모의 증권사 회신 다운로드 → 회신 파일 업로드 → 체결 대조**를 브라우저로 직접 재현합니다. 다운로드 파일과 화면 결과를 함께 확인하므로, 화면이나 파일 업로드 기능을 바꾼 뒤에도 같은 업무를 자동으로 다시 점검할 수 있습니다. [사용 흐름과 검증 수치](docs/PROJECT_SUMMARY.md#playwright로-확인하는-브라우저-사용-흐름)
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-browser.txt
+.\.venv\Scripts\python.exe -m playwright install chromium
+.\.venv\Scripts\python.exe -m unittest discover -s tests/browser -v
+```
+
+이미 설치된 Microsoft Edge로 실행할 때는 첫 번째 명령으로 Python 의존성을 설치한 뒤 `$env:ASSETFLOW_BROWSER_CHANNEL = 'msedge'`를 설정하고 테스트를 실행합니다.
 
 ### 여러 펀드를 등록하고 실행하기
 
@@ -111,7 +123,7 @@ $assetflowMissed = Read-Host "직접 점검한 검출 누락 건수"
 claude
 ```
 
-Claude Code의 프로젝트 접근과 `assetflow` MCP 연결을 확인한 뒤 프롬프트에 `/assetflow-demo ipo`를 입력합니다. [프로젝트 스킬](.claude/skills/assetflow-demo/SKILL.md)이 MCP로 샘플 파일을 조회하고 Python 계산을 실행한 다음, 다시 MCP에서 검토 상태와 검증 항목을 가져와 설명합니다. MCP 서버는 로컬 stdio로 연결되며, 시연용 파일 목록과 요약만 조회합니다. [Skills 문서](https://code.claude.com/docs/en/skills) · [Claude Code MCP 문서](https://code.claude.com/docs/en/mcp)
+Claude Code에서 `/assetflow-demo ipo`를 입력합니다. [프로젝트 스킬](.claude/skills/assetflow-demo/SKILL.md)이 입력 목록 조회, Python 계산, 검토 결과 읽기 순서를 안내합니다. Claude Code는 [.mcp.json](.mcp.json)에 따라 직접 구현한 [FastMCP 서버](assetflow/mcp_server.py)를 로컬 프로세스로 실행합니다. 서버는 `sample_inputs`와 `review_summary` 두 조회 도구를 제공합니다. [MCP 도구와 공모주 실행 예시](docs/PROJECT_SUMMARY.md#claude-code와-mcp-사용-흐름)
 
 Claude API 문장 생성은 CLI의 선택 옵션입니다. 현재 세션에 `ANTHROPIC_API_KEY`와 사용할 모델 ID인 `ASSETFLOW_CLAUDE_MODEL`을 설정해 실행합니다. API에는 업무별 건수·수량과 검증 유형 집계만 전달됩니다. 생성 문장은 계산 결과가 들어 있는 기본 초안에 검토용으로 덧붙입니다. [Anthropic Python SDK](https://github.com/anthropics/anthropic-sdk-python)
 
@@ -120,12 +132,5 @@ python -m assetflow run compliance --llm claude
 ```
 
 로컬 검증에서 MCP 클라이언트로 서버에 연결해 입력 파일과 검토 요약을 조회했습니다. Claude Code도 프로젝트 스킬을 인식했습니다. 이 환경의 Claude Code 조직 계정은 구독 접근을 차단하고 있어 Claude의 실제 모델 응답은 별도 자격 증명으로 확인해야 합니다.
-
-## 면접 시연과 2~3시간 실습
-
-1. **1분.** IPO 샘플에서 25주가 어떻게 배분되고 3주가 왜 매도 초안에서 제외되는지 보여줍니다.
-2. **2분.** 멀티에셋 ETF의 종목코드와 상관계수 표를 보여주고, 목표 비중에서 벗어난 네 종목 주문과 KOFR ETF의 잔량을 설명합니다. 자금일보의 원천 대사와 마감 차이도 확인합니다.
-3. **1분.** 컴플라이언스의 오류 행과 수정 방법을 확인하고, 수정 원천으로 다시 실행하는 흐름을 설명합니다.
-4. **사전과제 연습.** 20분 동안 새 입력의 열, 예외, 검토 기준을 정리합니다. 60~90분 동안 한 업무에서 입력·계산·Excel 저장을 재현합니다. 30분 동안 정상 및 예외 사례를 대사하고, 남은 시간에 측정 결과와 가정을 README에 적습니다. 간단한 리밸런싱 샘플에서 체결가를 한도 이내로 수정해 검토 차단이 풀리는 과정을 연습할 수 있습니다.
 
 핵심 회귀 검증은 `.\.venv\Scripts\python.exe -m unittest discover -s tests -v`로 실행합니다.
